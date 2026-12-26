@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #ffffff;
+  --text-primary: #000000;
+  --text-dark-accent: #0c0407;
+  --text-dark-800: #333333;
+  --text-dark-700: #4c4c4c;
+  --text-dark-600: #666666;
+  --text-dark-500: #808080;
+  --text-dark-400: #999999;
+  --surface-primary: #f8f8f8;
+  --surface-dark-input: #202020;
+  --border-color: #ececec;
+  --social-border: rgba(0, 0, 0, 0.12);
+  --container-max: 1360px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #ffffff;
+  color: #000000;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.demsta-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Smooth vertical marquee for the dark newsletter banner */
+@keyframes demsta-marquee-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-up {
+  animation: demsta-marquee-up 34s linear infinite;
+}
+
+.animate-marquee-up:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle horizontal scrollbar hiding for trending carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial rich text styling for single post page */
+.demsta-richtext h2,
+.demsta-richtext h3 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #000000;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.demsta-richtext p {
+  font-size: 15px;
+  line-height: 26px;
+  color: #4c4c4c;
+  margin-bottom: 16px;
+}
+
+.demsta-richtext ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin-bottom: 20px;
+  color: #4c4c4c;
+}
+
+.demsta-richtext li {
+  font-size: 15px;
+  line-height: 26px;
+  margin-bottom: 8px;
+}
+
+.demsta-richtext blockquote {
+  border-left: 2px solid #000000;
+  padding-left: 18px;
+  margin: 24px 0;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  color: #000000;
 }
